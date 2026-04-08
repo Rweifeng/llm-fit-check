@@ -1,0 +1,85 @@
+{
+  "hardware": {
+    "os": "Windows 11",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "cpu_cores_logical": 12,
+    "memory_gb": 15.85,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce GT 1030",
+        "vram_gb": 2.0
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "档位": "小型模型（约 3B）",
+      "结论": "可运行（需调优）",
+      "原因": "显存: 2.0GB (最低 4GB, 推荐 6GB)；内存: 15.8GB (最低 8GB, 推荐 16GB)",
+      "典型模型": "Qwen2.5-3B-Instruct, Llama-3.2-3B-Instruct, Phi-3-mini",
+      "备注": "适合轻量问答/代码补全，速度较快。"
+    },
+    {
+      "档位": "中小模型（约 7B）",
+      "结论": "不建议",
+      "原因": "显存: 2.0GB (最低 6GB, 推荐 10GB)；内存: 15.8GB (最低 16GB, 推荐 32GB)",
+      "典型模型": "Qwen2.5-7B-Instruct, Mistral-7B-Instruct, Llama-3.1-8B-Instruct",
+      "备注": "当前本地部署主力档位，效果与速度平衡较好。"
+    },
+    {
+      "档位": "中型模型（约 14B）",
+      "结论": "不建议",
+      "原因": "显存: 2.0GB (最低 12GB, 推荐 16GB)；内存: 15.8GB (最低 32GB, 推荐 48GB)",
+      "典型模型": "Qwen2.5-14B-Instruct, DeepSeek-R1-Distill-Qwen-14B",
+      "备注": "推理质量明显提升，对显存和内存要求更高。"
+    },
+    {
+      "档位": "大型模型（约 32B）",
+      "结论": "不建议",
+      "原因": "显存: 2.0GB (最低 20GB, 推荐 24GB)；内存: 15.8GB (最低 64GB, 推荐 96GB)",
+      "典型模型": "Qwen2.5-32B-Instruct, DeepSeek-R1-Distill-Qwen-32B",
+      "备注": "适合高质量复杂任务，通常需要高端单卡或多卡。"
+    },
+    {
+      "档位": "超大型模型（约 70B）",
+      "结论": "不建议",
+      "原因": "显存: 2.0GB (最低 40GB, 推荐 48GB)；内存: 15.8GB (最低 128GB, 推荐 192GB)",
+      "典型模型": "Llama-3.1-70B-Instruct, Qwen2.5-72B-Instruct",
+      "备注": "多卡或企业级硬件更合适，家用环境门槛较高。"
+    }
+  ],
+  "mainstream_sources": [
+    {
+      "source": "Ollama",
+      "定位": "开箱即用，本地部署最友好",
+      "适配硬件": "8GB 内存起步；推荐 16GB+ 内存，NVIDIA 6GB+ 显存可跑 7B Q4",
+      "常见模型": "llama3.1:8b / qwen2.5:7b / mistral:7b",
+      "备注": "命令简单，适合快速验证与日常本地助手。"
+    },
+    {
+      "source": "Hugging Face",
+      "定位": "模型最全，生态最丰富",
+      "适配硬件": "依模型而异；7B Q4 通常 6-10GB 显存，14B Q4 常见 12-16GB",
+      "常见模型": "Qwen / Llama / Mistral / Gemma / DeepSeek 系列",
+      "备注": "适合研究与精细控制，常配合 transformers/vLLM/llama.cpp。"
+    },
+    {
+      "source": "ModelScope",
+      "定位": "中文生态友好，国内访问体验好",
+      "适配硬件": "与 HF 类似；建议 16GB 内存起，GPU 显存越大越稳定",
+      "常见模型": "Qwen / DeepSeek / 中文垂类模型",
+      "备注": "国内下载速度和可用性通常更好。"
+    },
+    {
+      "source": "LM Studio",
+      "定位": "GUI 本地推理，零代码体验",
+      "适配硬件": "建议 16GB 内存；7B 量化模型建议 6GB+ 显存",
+      "常见模型": "GGUF 量化模型（Llama/Qwen/Mistral 等）",
+      "备注": "适合非开发者快速试模型与调参数。"
+    }
+  ],
+  "source_recommendations_for_current_hardware": [
+    "建议先升级内存到 16GB，再尝试 7B 本地模型。",
+    "国内网络环境建议加上 ModelScope 作为模型下载来源。"
+  ]
+}
